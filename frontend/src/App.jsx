@@ -5,6 +5,7 @@ import { Layout } from './components/Layout';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { CatalogPage } from './pages/CatalogPage';
+import { CompletedPage } from './pages/CompletedPage';
 import { MyEnrollmentsPage } from './pages/MyEnrollmentsPage';
 import { TrainerStudioPage } from './pages/TrainerStudioPage';
 
@@ -74,6 +75,14 @@ export default function App() {
               element={
                 <ProtectedRoute allowedRoles={['EMPLOYEE']}>
                   <MyEnrollmentsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/completed"
+              element={
+                <ProtectedRoute allowedRoles={['EMPLOYEE', 'TRAINER']}>
+                  <CompletedPage />
                 </ProtectedRoute>
               }
             />

@@ -22,7 +22,7 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={{ addToast }}>
       {children}
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none">
+      <div className="fixed bottom-5 right-5 z-[70] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none">
         <AnimatePresence>
           {toasts.map((toast) => {
             const Icon =
@@ -33,10 +33,10 @@ export function ToastProvider({ children }) {
                 : Info;
             const tone =
               toast.type === 'success'
-                ? 'border-emerald-500/30 bg-[#101A16]/95 text-emerald-200'
+                ? 'border-emerald-400/35 bg-[#0D1124]/95 text-emerald-200'
                 : toast.type === 'error'
-                ? 'border-rose-500/30 bg-[#1C1115]/95 text-rose-200'
-                : 'border-indigo-500/30 bg-[#131624]/95 text-slate-100';
+                ? 'border-rose-400/35 bg-[#0D1124]/95 text-rose-200'
+                : 'border-indigo-400/35 bg-[#0D1124]/95 text-slate-100';
 
             return (
               <motion.div
@@ -44,7 +44,7 @@ export function ToastProvider({ children }) {
                 initial={{ opacity: 0, y: 16, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                className={`pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 shadow-2xl backdrop-blur-md ${tone}`}
+                className={`pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 shadow-2xl backdrop-blur-xl ${tone}`}
               >
                 <Icon className="h-4 w-4 mt-0.5 shrink-0" />
                 <p className="text-sm font-medium leading-snug flex-1">{toast.message}</p>

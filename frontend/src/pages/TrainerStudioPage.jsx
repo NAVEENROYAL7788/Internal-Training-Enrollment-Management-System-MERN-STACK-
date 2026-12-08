@@ -106,7 +106,7 @@ export function TrainerStudioPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-mono uppercase tracking-wider text-cyan-400">
+          <p className="text-xs font-mono uppercase tracking-wider text-sky-400">
             Trainer Control Plane
           </p>
           <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
@@ -119,7 +119,7 @@ export function TrainerStudioPage() {
 
         <button
           onClick={openCreate}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_8px_24px_-4px_rgba(99,102,241,0.5)] transition-all"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500 hover:from-indigo-400 hover:via-violet-400 hover:to-purple-400 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_0_24px_rgba(99,102,241,0.35)] transition-all active:scale-[0.97]"
         >
           <Plus className="h-4 w-4" />
           New Training Program
@@ -314,7 +314,7 @@ export function TrainerStudioPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400 px-5 py-2 text-xs font-semibold text-white disabled:opacity-50"
+                    className="rounded-xl bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500 hover:from-indigo-400 hover:via-violet-400 hover:to-purple-400 px-5 py-2 text-xs font-semibold text-white disabled:opacity-50"
                   >
                     {submitting ? 'Saving...' : editing ? 'Save Changes' : 'Create Program'}
                   </button>

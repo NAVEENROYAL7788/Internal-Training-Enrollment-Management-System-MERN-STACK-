@@ -1,27 +1,24 @@
-import React from 'react';
+import { motion } from 'framer-motion';
 
 const VARIANTS = {
   primary:
-    'bg-zinc-50 text-zinc-950 hover:bg-zinc-200 border border-white/10 shadow-sm',
+    'bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500 hover:from-indigo-400 hover:via-violet-400 hover:to-purple-400 text-white font-semibold border border-indigo-300/30 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.28),0_0_24px_rgba(99,102,241,0.35)]',
   glass:
-    'border border-white/[0.1] bg-white/[0.04] hover:bg-white/[0.08] hover:border-white/[0.18] text-zinc-100',
+    'border border-indigo-400/20 bg-indigo-950/40 hover:bg-indigo-900/45 hover:border-indigo-400/35 text-slate-100 backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(199,210,254,0.08)]',
   emerald:
-    'border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300',
+    'border border-emerald-400/30 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300',
   danger:
-    'border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300',
+    'border border-rose-400/30 bg-rose-500/15 hover:bg-rose-500/25 text-rose-300',
   ghost:
-    'border border-transparent bg-transparent hover:bg-white/[0.06] text-zinc-400 hover:text-zinc-100',
+    'border border-indigo-400/15 bg-white/[0.03] hover:bg-rose-500/15 hover:text-rose-300 hover:border-rose-400/35 text-slate-300',
 };
 
 const SIZES = {
   sm: 'px-3 py-1.5 text-xs rounded-lg gap-1.5',
-  md: 'px-4 py-2 text-xs rounded-lg gap-2',
-  lg: 'px-5 py-2.5 text-sm rounded-lg gap-2',
+  md: 'px-4 py-2 text-xs rounded-xl gap-2',
+  lg: 'px-5 py-2.5 text-sm rounded-xl gap-2',
 };
 
-/**
- * Polymorphic Button component matching the Linear/Vercel-inspired SkillForge OS design system.
- */
 export function Button({
   as: Component = 'button',
   variant = 'primary',
@@ -40,8 +37,13 @@ export function Button({
   const widthClass = fullWidth ? 'w-full' : '';
   const isDisabled = disabled || loading;
 
+  const MotionComp = Component === 'button' ? motion.button : Component;
+  const tapProps =
+    Component === 'button' && !isDisabled ? { whileTap: { scale: 0.97 } } : {};
+
   return (
-    <Component
+    <MotionComp
+      {...tapProps}
       disabled={Component === 'button' ? isDisabled : undefined}
       aria-disabled={isDisabled || undefined}
       className={`inline-flex items-center justify-center font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed ${variantClasses} ${sizeClasses} ${widthClass} ${className}`}
@@ -50,6 +52,6 @@ export function Button({
       {leftIcon}
       <span>{children}</span>
       {rightIcon}
-    </Component>
+    </MotionComp>
   );
 }

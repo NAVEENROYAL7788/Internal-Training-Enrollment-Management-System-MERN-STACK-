@@ -34,6 +34,7 @@ export function MyEnrollmentsPage() {
       await api.delete(`/enrollments/${id}`);
       addToast('Successfully withdrawn from training', 'info');
       await loadEnrollments();
+      window.dispatchEvent(new Event('fsd32:enrollments-changed'));
     } catch (err) {
       addToast(err.response?.data?.message || 'Could not withdraw', 'error');
     } finally {
@@ -45,7 +46,7 @@ export function MyEnrollmentsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-mono uppercase tracking-wider text-cyan-400">
+          <p className="text-xs font-mono uppercase tracking-wider text-sky-400">
             Employee Learning Path
           </p>
           <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
